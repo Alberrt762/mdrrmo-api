@@ -13,8 +13,6 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 
 // CORS configuration.
-<?php
-declare(strict_types=1);
 
 $allowedOrigin = 'https://mdrrmo-constituents-nnxw.hatchable.site';
 ];
