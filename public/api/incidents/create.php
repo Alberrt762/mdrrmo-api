@@ -83,14 +83,19 @@ if ($method !== 'POST') {
 try {
 
     // Load database connection.
-    require_once __DIR__ . '/../../src/db_connection.php';
+   $databaseFile = dirname(__DIR__, 3) . '/src/db_connection.php';
 
-    if (!function_exists('getDatabaseConnection')) {
-        throw new RuntimeException(
-            'Database connection helper was not loaded.'
-        );
-    }
+if (!is_file($databaseFile)) {
+    error_log('MDRRMO: Database file not found: ' . $databaseFile);
 
+    throw new RuntimeException(
+        'Database connection file is missing.'
+    );
+}
+
+require_once $databaseFile;
+
+$pdo = getDatabaseConnection();
     // --------------------------------------------------
     // 7. READ FORM DATA
     // --------------------------------------------------
