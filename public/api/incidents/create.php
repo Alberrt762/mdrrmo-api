@@ -1,52 +1,33 @@
+
 <?php
 declare(strict_types=1);
 
 /**
-* MDRRMO Emergency Reporting API
-* POST /api/incidents/create.php
-*
-* Inserts an emergency report into public.emergency_incidents.
-* Creates the required PostGIS geom value from longitude/latitude.
-*/
+ * MDRRMO Emergency Reporting API
+ * POST /api/incidents/create.php
+ */
 
-header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: https://mdrrmo-constituents-nnxw.hatchable.site);
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
-header('Access-Control-Max-Age: 86400');
+$allowedOrigin = 'https://mdrrmo-constituents-nnxw.hatchable.site';
 
-function respond(int $status, array $data): never
-{
-   http_response_code($status);
-   echo json_encode(
-       $data,
-       JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-   );
-   exit;
+if (isset($_SERVER['HTTP_ORIGIN']) &&
+    $_SERVER['HTTP_ORIGIN'] === $allowedOrigin) {
+    header('Access-Control-Allow-Origin: ' . $allowedOrigin);
 }
+
+header('Vary: Origin');
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, Accept');
+header('Access-Control-Max-Age: 86400');
+header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-   http_response_code(204);
-   exit;
+    http_response_code(204);
+    exit;
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-   header('Allow: POST, OPTIONS');
-   respond(405, [
-       'success' => false,
-       'message' => 'Use POST to submit an emergency report.'
-   ]);
-}
+// Correct database connection path
+require_once __DIR__ . '/../../src/db_connection.php';
 
-try {
-   // db_connection.php is in the repository's src directory.
-   require_once _DIR_ . '/../../../src/db_connection.php';
-
-   if (!function_exists('getDatabaseConnection')) {
-       throw new RuntimeException(
-           'Database connection helper was not loaded.'
-       );
-   }
 
    // The existing frontend submits FormData.
    $emergencyType = trim((string)($_POST['emergency_type'] ?? ''));
