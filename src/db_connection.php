@@ -1,89 +1,109 @@
+
 <?php
 declare(strict_types=1);
 
 /**
-* MDRRMO Response Emergency System
-* PostgreSQL connection helper.
-*
-* Requires DATABASE_URL in Render environment variables.
-*/
+ * MDRRMO Emergency Reporting System
+ * PostgreSQL Database Connection
+ *
+ * Requires DATABASE_URL in Render Environment Variables.
+ */
 
 if (!function_exists('getDatabaseConnection')) {
-   function getDatabaseConnection(): PDO
-   {
-       static $pdo = null;
 
-       if ($pdo instanceof PDO) {
-           return $pdo;
-       }
+    function getDatabaseConnection(): PDO
+    {
+        static $pdo = null;
 
-       $databaseUrl = getenv('DATABASE_URL');
+        // Reuse existing database connection.
+        if ($pdo instanceof PDO) {
+            return $pdo;
+        }
 
-       if (!$databaseUrl) {
-           error_log('MDRRMO: DATABASE_URL is not configured.');
-           throw new RuntimeException(
-               'Database configuration is unavailable.'
-           );
-       }
+        $databaseUrl = getenv('DATABASE_URL');
 
-       $db = parse_url($databaseUrl);
+        if (!$databaseUrl) {
+            error_log('MDRRMO: DATABASE_URL is not configured.');
 
-       if (
-           $db === false ||
-           empty($db['host']) ||
-           empty($db['user']) ||
-           !isset($db['pass']) ||
-           empty($db['path']) ||
-           $db['path'] === '/'
-       ) {
-           error_log('MDRRMO: Invalid DATABASE_URL.');
-           throw new RuntimeException(
-               'Database configuration is invalid.'
-           );
-       }
+            throw new RuntimeException(
+                'Database configuration is unavailable.'
+            );
+        }
 
-       $host = $db['host'];
-       $port = (int) ($db['port'] ?? 5432);
-       $username = rawurldecode($db['user']);
-       $password = rawurldecode($db['pass']);
-       $database = rawurldecode(ltrim($db['path'], '/'));
+        $db = parse_url($databaseUrl);
 
-       $query = [];
-       parse_str($db['query'] ?? '', $query);
+        if (
+            $db === false ||
+            empty($db['host']) ||
+            empty($db['user']) ||
+            !isset($db['pass']) ||
+            empty($db['path']) ||
+            $db['path'] === '/'
+        ) {
+            error_log('MDRRMO: Invalid DATABASE_URL.');
 
-       $sslmode = $query['sslmode']
-           ?? getenv('PGSSLMODE')
-           ?: 'require';
+            throw new RuntimeException(
+                'Database configuration is invalid.'
+            );
+        }
 
-       $dsn = sprintf(
-           'pgsql:host=%s;port=%d;dbname=%s;sslmode=%s',
-           $host,
-           $port,
-           $database,
-           $sslmode
-       );
+        $host = $db['host'];
+        $port = (int) ($db['port'] ?? 5432);
+        $username = rawurldecode($db['user']);
+        $password = rawurldecode($db['pass']);
+        $database = rawurldecode(ltrim($db['path'], '/'));
 
-       try {
-           $pdo = new PDO($dsn, $username, $password, [
-               PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-               PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-               PDO::ATTR_EMULATE_PREPARES => false,
-               PDO::ATTR_TIMEOUT => 10
-           ]);
+        // Read SSL mode from DATABASE_URL or Render environment.
+        $query = [];
+        parse_str($db['query'] ?? '', $query);
 
-           return $pdo;
+        $sslmode = $query['sslmode']
+            ?? getenv('PGSSLMODE')
+            ?: 'require';
 
-       } catch (PDOException $e) {
-           error_log(
-               'MDRRMO PostgreSQL connection failed: ' .
-               $e->getMessage()
-           );
+        $dsn = sprintf(
+            'pgsql:host=%s;port=%d;dbname=%s;sslmode=%s',
+            $host,
+            $port,
+            $database,
+            $sslmode
+        );
 
-           throw new RuntimeException(
-               'Database connection failed.',
-               0,
-               $e
-           );
-       }
-   }
+        try {
+
+            $pdo = new PDO(
+                $dsn,
+                $username,
+                $password,
+                [
+                    PDO::ATTR_ERRMODE =>
+                        PDO::ERRMODE_EXCEPTION,
+
+                    PDO::ATTR_DEFAULT_FETCH_MODE =>
+                        PDO::FETCH_ASSOC,
+
+                    PDO::ATTR_EMULATE_PREPARES =>
+                        false,
+
+                    PDO::ATTR_TIMEOUT => 10
+                ]
+            );
+
+            return $pdo;
+
+        } catch (PDOException $e) {
+
+            // Keep database details in server logs.
+            error_log(
+                'MDRRMO PostgreSQL connection failed: ' .
+                $e->getMessage()
+            );
+
+            throw new RuntimeException(
+                'Database connection failed.',
+                0,
+                $e
+            );
+        }
+    }
 }
