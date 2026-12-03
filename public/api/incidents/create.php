@@ -13,8 +13,10 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 
 // CORS configuration.
-$allowedOrigins = [
-    'https://mdrrmo-constituents-nnxw.hatchable.site'
+<?php
+declare(strict_types=1);
+
+$allowedOrigin = 'https://mdrrmo-constituents-nnxw.hatchable.site';
 ];
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
