@@ -1,4 +1,3 @@
-
 <?php
 declare(strict_types=1);
 
@@ -10,11 +9,19 @@ declare(strict_types=1);
  * https://mdrrmo-constituents-nnxw.hatchable.site
  */
 
+// --------------------------------------------------
+// 1. BASIC HEADERS
+// --------------------------------------------------
+
 header('Content-Type: application/json; charset=utf-8');
+header('Vary: Origin');
 
-// CORS configuration.
+// --------------------------------------------------
+// 2. CORS CONFIGURATION
+// --------------------------------------------------
 
-$allowedOrigin = 'https://mdrrmo-constituents-nnxw.hatchable.site';
+$allowedOrigins = [
+    'https://mdrrmo-constituents-nnxw.hatchable.site'
 ];
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -23,12 +30,14 @@ if (in_array($origin, $allowedOrigins, true)) {
     header('Access-Control-Allow-Origin: ' . $origin);
 }
 
-header('Vary: Origin');
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, Accept');
 header('Access-Control-Max-Age: 86400');
 
-// JSON response helper.
+// --------------------------------------------------
+// 3. JSON RESPONSE FUNCTION
+// --------------------------------------------------
+
 function respond(int $status, array $data): void
 {
     http_response_code($status);
@@ -43,15 +52,22 @@ function respond(int $status, array $data): void
     exit;
 }
 
-// Handle browser preflight.
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+// --------------------------------------------------
+// 4. HANDLE OPTIONS PREFLIGHT
+// --------------------------------------------------
+
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+
+if ($method === 'OPTIONS') {
     http_response_code(204);
     exit;
 }
 
-// Only accept POST.
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+// --------------------------------------------------
+// 5. ALLOW POST ONLY
+// --------------------------------------------------
 
+if ($method !== 'POST') {
     header('Allow: POST, OPTIONS');
 
     respond(405, [
@@ -59,6 +75,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         'message' => 'Use POST to submit an emergency report.'
     ]);
 }
+
+// --------------------------------------------------
+// 6. PROCESS EMERGENCY REPORT
+// --------------------------------------------------
 
 try {
 
@@ -71,7 +91,10 @@ try {
         );
     }
 
-    // Read submitted form data.
+    // --------------------------------------------------
+    // 7. READ FORM DATA
+    // --------------------------------------------------
+
     $emergencyType = trim(
         (string) ($_POST['emergency_type'] ?? '')
     );
@@ -85,7 +108,10 @@ try {
     $longitudeRaw = $_POST['longitude'] ?? null;
     $accuracyRaw = $_POST['gps_accuracy'] ?? null;
 
-    // Allowed emergency categories.
+    // --------------------------------------------------
+    // 8. VALIDATE EMERGENCY TYPE
+    // --------------------------------------------------
+
     $allowedTypes = [
         'Flood',
         'Fire',
@@ -97,46 +123,54 @@ try {
         'Other'
     ];
 
-    // Validate emergency type.
     if (!in_array($emergencyType, $allowedTypes, true)) {
-
         respond(422, [
             'success' => false,
             'message' => 'Please select a valid emergency type.'
         ]);
     }
 
-    // Validate description.
+    // --------------------------------------------------
+    // 9. VALIDATE DESCRIPTION
+    // --------------------------------------------------
+
     if (
         $description === '' ||
         strlen($description) > 5000
     ) {
-
         respond(422, [
             'success' => false,
             'message' => 'Please provide a description up to 5000 characters.'
         ]);
     }
 
-    // Validate persons affected.
+    // --------------------------------------------------
+    // 10. VALIDATE PERSONS AFFECTED
+    // --------------------------------------------------
+
     if (
-        $personsRaw === null ||
+        !is_scalar($personsRaw) ||
         filter_var($personsRaw, FILTER_VALIDATE_INT) === false ||
         (int) $personsRaw < 0
     ) {
-
         respond(422, [
             'success' => false,
             'message' => 'Enter a valid number of persons affected.'
         ]);
     }
 
-    // Validate GPS coordinates.
+    $personsAffected = (int) $personsRaw;
+
+    // --------------------------------------------------
+    // 11. VALIDATE GPS COORDINATES
+    // --------------------------------------------------
+
     if (
+        !is_scalar($latitudeRaw) ||
+        !is_scalar($longitudeRaw) ||
         !is_numeric($latitudeRaw) ||
         !is_numeric($longitudeRaw)
     ) {
-
         respond(422, [
             'success' => false,
             'message' => 'Valid GPS latitude and longitude are required.'
@@ -145,7 +179,6 @@ try {
 
     $latitude = (float) $latitudeRaw;
     $longitude = (float) $longitudeRaw;
-    $personsAffected = (int) $personsRaw;
 
     if (
         !is_finite($latitude) ||
@@ -155,24 +188,26 @@ try {
         $longitude < -180 ||
         $longitude > 180
     ) {
-
         respond(422, [
             'success' => false,
             'message' => 'GPS coordinates are invalid.'
         ]);
     }
 
-    // Validate optional GPS accuracy.
+    // --------------------------------------------------
+    // 12. VALIDATE OPTIONAL GPS ACCURACY
+    // --------------------------------------------------
+
     $accuracy = null;
 
     if ($accuracyRaw !== null && $accuracyRaw !== '') {
 
         if (
+            !is_scalar($accuracyRaw) ||
             !is_numeric($accuracyRaw) ||
             !is_finite((float) $accuracyRaw) ||
             (float) $accuracyRaw < 0
         ) {
-
             respond(422, [
                 'success' => false,
                 'message' => 'GPS accuracy must be a valid number.'
@@ -182,15 +217,19 @@ try {
         $accuracy = (float) $accuracyRaw;
     }
 
-    // Validate optional photo.
-    // NOTE: This code validates the image but does not store it.
+    // --------------------------------------------------
+    // 13. VALIDATE OPTIONAL PHOTO
+    // --------------------------------------------------
+    // IMPORTANT:
+    // This version validates the photo but does not save
+    // the image file or its path in the database.
+
     if (
         isset($_FILES['photo']) &&
         $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE
     ) {
 
         if ($_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
-
             respond(422, [
                 'success' => false,
                 'message' => 'Photo upload failed.'
@@ -198,19 +237,26 @@ try {
         }
 
         if ((int) $_FILES['photo']['size'] > 5 * 1024 * 1024) {
-
             respond(422, [
                 'success' => false,
                 'message' => 'Photo must not exceed 5 MB.'
             ]);
         }
 
-        if (!is_uploaded_file($_FILES['photo']['tmp_name'])) {
-
+        if (
+            empty($_FILES['photo']['tmp_name']) ||
+            !is_uploaded_file($_FILES['photo']['tmp_name'])
+        ) {
             respond(422, [
                 'success' => false,
                 'message' => 'Invalid uploaded photo.'
             ]);
+        }
+
+        if (!class_exists('finfo')) {
+            throw new RuntimeException(
+                'PHP fileinfo extension is not enabled.'
+            );
         }
 
         $finfo = new finfo(FILEINFO_MIME_TYPE);
@@ -224,7 +270,6 @@ try {
         ];
 
         if (!in_array($mime, $allowedMimes, true)) {
-
             respond(422, [
                 'success' => false,
                 'message' => 'Only JPEG, PNG, WebP, and GIF images are allowed.'
@@ -232,17 +277,22 @@ try {
         }
     }
 
-    // Connect to PostgreSQL.
+    // --------------------------------------------------
+    // 14. CONNECT TO POSTGRESQL
+    // --------------------------------------------------
+
     $pdo = getDatabaseConnection();
 
     if (!$pdo instanceof PDO) {
-
         throw new RuntimeException(
             'Invalid database connection.'
         );
     }
 
-    // Insert incident into PostgreSQL with PostGIS geometry.
+    // --------------------------------------------------
+    // 15. INSERT INCIDENT INTO DATABASE
+    // --------------------------------------------------
+
     $sql = "
         INSERT INTO public.emergency_incidents (
             emergency_type,
@@ -290,16 +340,22 @@ try {
         ':persons_affected' => $personsAffected
     ]);
 
+    // --------------------------------------------------
+    // 16. GET INSERTED INCIDENT
+    // --------------------------------------------------
+
     $incident = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$incident) {
-
         throw new RuntimeException(
             'Database did not return an incident ID.'
         );
     }
 
-    // Successful submission.
+    // --------------------------------------------------
+    // 17. RETURN SUCCESS RESPONSE
+    // --------------------------------------------------
+
     respond(201, [
         'success' => true,
         'message' => 'Emergency report submitted successfully!',
@@ -309,7 +365,7 @@ try {
 
 } catch (Throwable $e) {
 
-    // Technical details are only written to Render logs.
+    // Write technical details to Render logs only.
     error_log(
         'MDRRMO create incident API error: ' .
         get_class($e) . ': ' .
