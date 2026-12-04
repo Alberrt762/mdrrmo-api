@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "name": "fire_stations",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "name": "BFP Padre Burgos Fire Station (Sample)",
+        "contact": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.012,
+          10.0358
+        ]
+      }
+    }
+  ]
+}

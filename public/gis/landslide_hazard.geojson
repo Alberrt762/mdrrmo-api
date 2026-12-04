@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "name": "landslide_hazard",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "hazard_type": "Landslide",
+        "susceptibility": "Moderate",
+        "barangay": "Upper Poblacion (Sample)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.0145,
+              10.0385
+            ],
+            [
+              125.0178,
+              10.0385
+            ],
+            [
+              125.0178,
+              10.0408
+            ],
+            [
+              125.0145,
+              10.0408
+            ],
+            [
+              125.0145,
+              10.0385
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
