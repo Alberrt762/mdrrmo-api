@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "name": "padre_burgos_buildings",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "buildings",
+        "name": "Padre Burgos Municipal Hall",
+        "building_use": "Government / Civic",
+        "barangay": "Poblacion",
+        "fill": "#475569",
+        "fill_opacity": 0.7,
+        "icon_type": "polygon",
+        "color": "#334155",
+        "fillColor": "#475569",
+        "fillOpacity": 0.7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.018,
+              10.0336
+            ],
+            [
+              125.0184,
+              10.0336
+            ],
+            [
+              125.0184,
+              10.034
+            ],
+            [
+              125.018,
+              10.034
+            ],
+            [
+              125.018,
+              10.0336
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "buildings",
+        "name": "Padre Burgos Community Hospital Main Building",
+        "building_use": "Healthcare",
+        "barangay": "Poblacion",
+        "fill": "#475569",
+        "fill_opacity": 0.7,
+        "icon_type": "polygon",
+        "color": "#334155",
+        "fillColor": "#475569",
+        "fillOpacity": 0.7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.0163,
+              10.032
+            ],
+            [
+              125.0168,
+              10.032
+            ],
+            [
+              125.0168,
+              10.0324
+            ],
+            [
+              125.0163,
+              10.0324
+            ],
+            [
+              125.0163,
+              10.032
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "type": "FeatureCollection",
+  "name": "padre_burgos_roads",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "roads",
+        "name": "Southern Leyte Circumferential / National Highway",
+        "road_type": "primary",
+        "stroke": "#eab308",
+        "stroke_width": 3,
+        "icon_type": "line",
+        "color": "#eab308",
+        "weight": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            124.9995,
+            10.061
+          ],
+          [
+            125.004,
+            10.048
+          ],
+          [
+            125.0145,
+            10.0365
+          ],
+          [
+            125.0182,
+            10.0338
+          ],
+          [
+            125.021,
+            10.025
+          ],
+          [
+            125.0245,
+            10.011
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "roads",
+        "name": "Poblacion - Buenavista - Dinahugan Interior Road",
+        "road_type": "secondary",
+        "stroke": "#facc15",
+        "stroke_width": 2,
+        "icon_type": "line",
+        "color": "#eab308",
+        "weight": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            125.0182,
+            10.0338
+          ],
+          [
+            125.026,
+            10.0355
+          ],
+          [
+            125.034,
+            10.045
+          ],
+          [
+            125.0365,
+            10.057
+          ]
+        ]
+      }
+    }
+  ]
+}

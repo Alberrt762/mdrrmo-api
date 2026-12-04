@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "name": "padre_burgos_flood_hazard",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "flood_hazard",
+        "hazard_type": "Flood / Coastal Storm Surge",
+        "susceptibility": "High",
+        "affected_barangays": "Poblacion, Cantutang, Santa Sofia Coastline",
+        "fill": "#0284c7",
+        "fill_opacity": 0.35,
+        "stroke": "#0369a1",
+        "icon_type": "polygon",
+        "color": "#0369a1",
+        "fillColor": "#0284c7",
+        "fillOpacity": 0.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.0115,
+              10.025
+            ],
+            [
+              125.017,
+              10.0255
+            ],
+            [
+              125.0175,
+              10.0365
+            ],
+            [
+              125.012,
+              10.036
+            ],
+            [
+              125.0115,
+              10.025
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

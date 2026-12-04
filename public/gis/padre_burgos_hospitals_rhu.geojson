@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "name": "padre_burgos_hospitals_rhu",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "hospitals_rhu",
+        "name": "Padre Burgos Community Hospital (PBCH)",
+        "facility_type": "District/Community Hospital",
+        "barangay": "Poblacion",
+        "contact": "09615728321",
+        "marker_color": "#dc2626",
+        "marker_symbol": "hospital",
+        "icon_type": "marker",
+        "badge": "H / +",
+        "color": "#dc2626",
+        "svg_symbol": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.0165,
+          10.0322
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "hospitals_rhu",
+        "name": "Padre Burgos Rural Health Unit (RHU)",
+        "facility_type": "Rural Health Unit",
+        "barangay": "Poblacion",
+        "address": "National Road, Brgy. Poblacion, Padre Burgos",
+        "marker_color": "#dc2626",
+        "marker_symbol": "medical",
+        "icon_type": "marker",
+        "badge": "H / +",
+        "color": "#dc2626",
+        "svg_symbol": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.0185,
+          10.0342
+        ]
+      }
+    }
+  ]
+}

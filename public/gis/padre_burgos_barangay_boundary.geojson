@@ -1,0 +1,501 @@
+{
+  "type": "FeatureCollection",
+  "name": "padre_burgos_barangay_boundary",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Poblacion",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410007",
+        "population_2024": 1109,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.012,
+              10.029
+            ],
+            [
+              125.023,
+              10.029
+            ],
+            [
+              125.0245,
+              10.0385
+            ],
+            [
+              125.013,
+              10.039
+            ],
+            [
+              125.012,
+              10.029
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Santa Sofia",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410009",
+        "population_2020": 1865,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.002,
+              10.039
+            ],
+            [
+              125.016,
+              10.039
+            ],
+            [
+              125.017,
+              10.052
+            ],
+            [
+              125.001,
+              10.051
+            ],
+            [
+              125.002,
+              10.039
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Tangkaan",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410011",
+        "population_2020": 1114,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.018,
+              10.005
+            ],
+            [
+              125.032,
+              10.006
+            ],
+            [
+              125.03,
+              10.021
+            ],
+            [
+              125.017,
+              10.02
+            ],
+            [
+              125.018,
+              10.005
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Cantutang",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410003",
+        "population_2024": 1096,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.013,
+              10.02
+            ],
+            [
+              125.026,
+              10.021
+            ],
+            [
+              125.0245,
+              10.029
+            ],
+            [
+              125.012,
+              10.029
+            ],
+            [
+              125.013,
+              10.02
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Buenavista",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410001",
+        "population_2024": 1065,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.023,
+              10.029
+            ],
+            [
+              125.038,
+              10.03
+            ],
+            [
+              125.037,
+              10.042
+            ],
+            [
+              125.0245,
+              10.0385
+            ],
+            [
+              125.023,
+              10.029
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Lungsodaan",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410006",
+        "population_2024": 1051,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.016,
+              10.039
+            ],
+            [
+              125.028,
+              10.039
+            ],
+            [
+              125.029,
+              10.051
+            ],
+            [
+              125.017,
+              10.052
+            ],
+            [
+              125.016,
+              10.039
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "San Juan",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410008",
+        "population_2024": 909,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              124.998,
+              10.051
+            ],
+            [
+              125.014,
+              10.052
+            ],
+            [
+              125.013,
+              10.064
+            ],
+            [
+              124.997,
+              10.063
+            ],
+            [
+              124.998,
+              10.051
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Santo Rosario",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410010",
+        "population_2020": 894,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.026,
+              10.021
+            ],
+            [
+              125.041,
+              10.021
+            ],
+            [
+              125.038,
+              10.03
+            ],
+            [
+              125.023,
+              10.029
+            ],
+            [
+              125.026,
+              10.021
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Dinahugan",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410004",
+        "population_2020": 761,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.028,
+              10.039
+            ],
+            [
+              125.042,
+              10.041
+            ],
+            [
+              125.041,
+              10.053
+            ],
+            [
+              125.029,
+              10.051
+            ],
+            [
+              125.028,
+              10.039
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Laca",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410005",
+        "population_2020": 708,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.014,
+              10.052
+            ],
+            [
+              125.029,
+              10.051
+            ],
+            [
+              125.028,
+              10.064
+            ],
+            [
+              125.013,
+              10.064
+            ],
+            [
+              125.014,
+              10.052
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "barangay_boundary",
+        "name": "Bunga",
+        "municipality": "Padre Burgos",
+        "province": "Southern Leyte",
+        "psgc": "0806410002",
+        "population_2020": 530,
+        "fill_opacity": 0.05,
+        "stroke": "#1d4ed8",
+        "icon_type": "polygon",
+        "color": "#087fdb",
+        "fillColor": "#42a5f5",
+        "fillOpacity": 0.1,
+        "weight": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.029,
+              10.051
+            ],
+            [
+              125.044,
+              10.053
+            ],
+            [
+              125.042,
+              10.065
+            ],
+            [
+              125.028,
+              10.064
+            ],
+            [
+              125.029,
+              10.051
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
